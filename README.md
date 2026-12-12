@@ -95,7 +95,7 @@ SolanaDash membaca konfigurasi provider dan API key dari file `.env`.
 Contoh konfigurasi minimal:
 
 ```env
-AI_BASE_URL=https://api.artbloom.tech/v1
+AI_BASE_URL=https://ngebug.id/v1
 ARTBLOOM_API_KEY=isi_api_key_kamu
 ```
 
@@ -125,6 +125,7 @@ Berikut beberapa provider yang sudah memiliki konfigurasi bawaan:
 | --- | --- | --- |
 | Ngebug | `https://ngebug.id/v1` | `NGEBUG_API_KEY` |
 | Artbloom | `https://api.artbloom.tech/v1` | `ARTBLOOM_API_KEY` |
+| Bynara | `https://router.bynara.id/v1` | `BYNARA_API_KEY` |
 | OpenAI | `https://api.openai.com/v1` | `OPENAI_API_KEY` |
 | OpenRouter | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
 | DeepSeek | `https://api.deepseek.com/v1` | `DEEPSEEK_API_KEY` |
