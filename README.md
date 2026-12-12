@@ -1,11 +1,11 @@
 # SolanaDash
 
-Antarmuka chat AI berbasis **React + Express** yang cepat dan ringan, terinspirasi jaringan **Solana**. SolanaDash menyediakan streaming respons, riwayat percakapan, pemilihan model, lampiran file, dan coding agent dengan akses terbatas ke folder project.
+SolanaDash adalah aplikasi chat AI berbasis **React + Express** yang menerima request berformat OpenAI dengan banyak API key dan base URL dalam satu Console dengan antarmuka ringan, respons streaming, dan biaya provider yang bisa ditekan dengan memilih model atau penyedia yang sesuai prinsip ala solana yang terkenal **Murah dan Cepat.**
 
 > [!IMPORTANT]
 > **Aplikasi saat ini hanya mendukung format API OpenAI-compatible** — yaitu endpoint `/v1/chat/completions` dengan streaming SSE dan function calling. Format native provider lain (misalnya Anthropic Messages API, Gemini native, atau AWS Bedrock) belum didukung.
 
-Semangat **cepat dan murah** ala jaringan Solana menjadi arah pengembangan aplikasi ini: antarmuka ringan, respons streaming, dan biaya provider yang bisa ditekan dengan memilih model atau penyedia yang sesuai.
+SolanaDash menyediakan streaming respons, riwayat percakapan, pemilihan model, lampiran file, dan coding agent dengan akses terbatas ke folder project.
 
 <p>
   <a href="#fitur">Fitur</a> ·
@@ -280,5 +280,5 @@ data: {"error":"Pesan error"}
 ---
 
 <p align="center">
-  SolanaDash — chat AI cepat dan murah, dibangun dengan React, Express, dan CSS murni.
+  SolanaDash — chat AI murah dan cepat, dibangun dengan React, Express, dan CSS murni.
 </p>
