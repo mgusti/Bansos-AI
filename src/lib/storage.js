@@ -18,7 +18,10 @@ export function readJSON(key, fallback) {
 export function writeJSON(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    // localStorage penuh / private mode: abaikan, aplikasi tetap jalan.
+    // localStorage penuh / private mode: beri tahu pemanggil agar bisa
+    // menyimpan versi yang lebih ringkas.
+    return false;
   }
 }

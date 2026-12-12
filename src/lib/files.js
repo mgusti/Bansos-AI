@@ -1,6 +1,9 @@
 ﻿export const MAX_TEXT_FILE_SIZE = 300 * 1024;
 export const MAX_IMAGE_FILE_SIZE = 2 * 1024 * 1024;
 export const MAX_ATTACHMENTS = 5;
+// Batas ukuran data URL agar pratinjau gambar kecil ikut tersimpan di localStorage.
+// Gambar di atas batas ini tetap dikirim ke API, tetapi hanya metadatanya yang disimpan.
+export const MAX_PERSISTED_IMAGE_DATA_URL = 400 * 1024;
 
 const TEXT_EXTENSIONS = new Set([
   "txt", "md", "markdown", "mdx", "json", "js", "jsx", "ts", "tsx", "mjs", "cjs",

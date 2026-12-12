@@ -1,21 +1,38 @@
 # SolanaDash
 
-SolanaDash adalah aplikasi chat AI berbasis **React + Express** yang menerima request berformat OpenAI dengan banyak API key dan base URL dalam satu Console dengan antarmuka ringan, respons streaming, dan biaya provider yang bisa ditekan dengan memilih model atau penyedia yang sesuai prinsip ala solana yang terkenal **Murah dan Cepat.**
+**SolanaDash — namanya terinspirasi dari Solana, tapi aplikasinya bukan tentang blockchain apalagi crypto.** Inspirasi ini sebatas semangat efisiensi dan kesederhanaan.
+
+SolanaDash adalah **AI Chat Console** berbasis **React + Express** yang memudahkan kamu menggunakan dan mengelola berbagai layanan AI dari satu tempat.
+
+Kelola API key dan Base URL dari berbagai provider yang kompatibel dengan OpenAI dalam satu console. Pilih model sesuai kebutuhan, nikmati respons streaming, dan beralih antar-provider tanpa perlu mengatur semuanya dari awal.
+
+Mau menggunakan model gratis atau berbayar? Kamu bebas memilih provider dan model yang paling sesuai. SolanaDash memberi kamu kendali atas konfigurasi dan penggunaan API, dengan pembatasan **1 provider untuk 1 API key yang valid** agar penggunaan tetap terkontrol.
+
+**One Console. Multiple AI Providers. Your Choice.**
 
 > [!IMPORTANT]
-> **Aplikasi saat ini hanya mendukung format API OpenAI-compatible** — yaitu endpoint `/v1/chat/completions` dengan streaming SSE dan function calling. Format native provider lain (misalnya Anthropic Messages API, Gemini native, atau AWS Bedrock) belum didukung.
+> **Batas kompatibilitas API**  
+> Saat ini, SolanaDash mendukung API berformat OpenAI-compatible melalui endpoint `/v1/chat/completions`, termasuk streaming SSE dan function calling. API native dari provider lain seperti Anthropic Messages API, Gemini native, dan AWS Bedrock belum didukung.
 
-SolanaDash menyediakan streaming respons, riwayat percakapan, pemilihan model, lampiran file, dan coding agent dengan akses terbatas ke folder project.
+Selain fitur chat, SolanaDash juga menyediakan riwayat percakapan, pemilihan model, lampiran file, dan coding agent yang bekerja dengan batas akses ke folder project.
 
-<p>
-  <a href="#fitur">Fitur</a> ·
-  <a href="#mulai-cepat">Mulai Cepat</a> ·
-  <a href="#konfigurasi">Konfigurasi</a> ·
-  <a href="#coding-agent">Coding Agent</a> ·
-  <a href="#api">API</a>
-</p>
+## Daftar Isi
+
+- [Fitur](#fitur)
+- [Mulai Cepat](#mulai-cepat)
+- [Konfigurasi](#konfigurasi)
+- [Lampiran File](#lampiran-file)
+- [Coding Agent](#coding-agent)
+- [Kontrol Server](#kontrol-server)
+- [Scripts](#scripts)
+- [Struktur Project](#struktur-project)
+- [API](#api)
+- [Troubleshooting](#troubleshooting)
+- [Keamanan Deployment](#keamanan-deployment)
 
 ## Fitur
+
+Berikut fitur utama yang tersedia di SolanaDash:
 
 - Streaming respons secara real-time dengan kontrol **Stop**
 - Riwayat percakapan multi-chat yang tersimpan di `localStorage`
@@ -73,6 +90,8 @@ Buka [http://localhost:3001](http://localhost:3001). Express akan menyajikan fro
 
 ## Konfigurasi
 
+SolanaDash membaca konfigurasi provider dan API key dari file `.env`.
+
 Contoh konfigurasi minimal:
 
 ```env
@@ -88,7 +107,7 @@ Server memilih API key berdasarkan host pada `AI_BASE_URL`. Anda dapat menyimpan
 | `AI_API_KEY` | — | Fallback atau override API key generik |
 | `AI_KEY_ENV` | — | Memaksa penggunaan variabel key tertentu, misalnya `ARTBLOOM_API_KEY` |
 | `AI_MODEL` | — | Override model global |
-| `<PROVIDER>_MODEL` | — | Model khusus provider, misalnya `ARTBLOOM_MODEL` |
+| `<PROVIDER>_MODEL` | — | Pola nama variabel untuk model khusus provider, misalnya `ARTBLOOM_MODEL` |
 | `PORT` | `3001` | Port server Express |
 | `HOST` | Semua interface | Alamat bind server |
 | `CORS_ORIGIN` | — | Origin frontend terpisah, dipisahkan dengan koma |
@@ -98,7 +117,9 @@ Server memilih API key berdasarkan host pada `AI_BASE_URL`. Anda dapat menyimpan
 | `AGENT_ALLOW_COMMAND` | `1` | Set `0` untuk mematikan izin command secara permanen |
 | `AGENT_ALLOW_FULL_ACCESS` | `1` | Set `0` untuk menyembunyikan opsi akses penuh secara permanen |
 
-Provider bawaan:
+### Daftar Provider Bawaan
+
+Berikut beberapa provider yang sudah memiliki konfigurasi bawaan:
 
 | Provider | Base URL | Variable API key |
 | --- | --- | --- |
@@ -119,16 +140,18 @@ Untuk provider kustom, server mencoba menurunkan nama variabel dari hostname. Co
 
 ### Ganti provider cepat
 
-Di bawah tombol **Pengaturan** pada sidebar ada kartu **Provider**. Klik kartu tersebut untuk membuka daftar:
+Di bawah tombol **Pengaturan** pada sidebar, terdapat kartu **Provider**. Klik kartu tersebut untuk membuka daftar provider yang tersedia:
 
 - `AI_BASE_URL` yang tersimpan di browser (termasuk provider aktif), dan
 - provider bawaan yang API key-nya sudah terisi di `.env`.
 
-Pilih salah satu untuk langsung memperbarui `AI_BASE_URL` (dan `AI_KEY_ENV` bila key dipilih eksplisit), lalu daftar model dimuat ulang dan model default provider tersebut dipakai. Entri yang API key-nya belum ada di `.env` ditandai merah dan tidak bisa dipilih. Gunakan **Kelola provider & API key** untuk menambah URL atau memilih key lain.
+Pilih provider untuk memperbarui `AI_BASE_URL`. Jika API key dipilih secara eksplisit, `AI_KEY_ENV` juga akan diperbarui. Setelah itu, daftar model dimuat ulang dan model default provider akan digunakan. Provider yang API key-nya belum diisi di `.env` ditandai merah dan tidak dapat dipilih. Gunakan **Kelola provider & API key** untuk menambahkan URL atau memilih API key lain.
 
 ## Lampiran File
 
-Tombol **File** di toolbar composer (ikon paperclip) membuka pemilih file. Lampiran dikirim bersama pesan pada request yang sedang berjalan:
+SolanaDash mendukung lampiran gambar dan file teks/kode pada pesan chat.
+
+Klik tombol **File** (ikon paperclip) pada toolbar kolom chat untuk memilih lampiran. File akan dikirim bersama pesan yang sedang dibuat:
 
 | Jenis | Format | Batas | Perlakuan |
 | --- | --- | --- | --- |
@@ -144,7 +167,7 @@ Tombol **File** di toolbar composer (ikon paperclip) membuka pemilih file. Lampi
 
 ## Coding Agent
 
-Coding agent dapat bekerja pada satu folder project yang dipilih pengguna.
+Coding agent dapat membantu membaca, mencari, membuat, dan mengubah file di dalam folder project yang kamu pilih.
 
 1. Buka **Pengaturan** melalui ikon ⚙ atau `Ctrl+,`.
 2. Masukkan path absolut folder project, lalu pilih **Cek**.
@@ -156,7 +179,7 @@ Contoh perintah:
 
 > Baca struktur project ini, jelaskan arsitekturnya, lalu tambahkan endpoint `/api/health`.
 
-### Tool yang Tersedia
+### Tools yang Tersedia
 
 | Tool | Fungsi | Izin |
 | --- | --- | --- |
@@ -183,7 +206,7 @@ Contoh perintah:
 
 ## Kontrol Server
 
-Buka **Pengaturan → Server lokal** untuk mematikan atau me-restart paksa proses `localhost:3001` tanpa mencari PID di Task Manager.
+Buka **Pengaturan → Server lokal** untuk me-restart atau mematikan proses server di `localhost:3001` tanpa perlu mencari PID melalui Task Manager.
 
 - **Restart server** — proses lama dihentikan, lalu proses baru dijalankan di background dan halaman dimuat ulang otomatis setelah server siap.
 - **Matikan server** — port `3001` dibebaskan dan proses Node berhenti. Nyalakan lagi dengan `npm start` atau `npm run dev`.
@@ -227,6 +250,8 @@ Endpoint kontrol hanya menerima request dari `localhost` dan membutuhkan header 
 
 ## API
 
+Endpoint berikut disediakan oleh server Express:
+
 | Method | Endpoint | Keterangan |
 | --- | --- | --- |
 | `GET` | `/api/health` | Status server, uptime, PID, port, dan provider |
@@ -269,6 +294,8 @@ data: {"error":"Pesan error"}
 
 ## Keamanan Deployment
 
+Sebelum menjalankan SolanaDash di server atau jaringan publik, perhatikan hal-hal berikut:
+
 - Jangan commit `.env` atau API key.
 - Semua request provider dijalankan dari server, bukan browser.
 - API secara default hanya menerima request same-origin.
@@ -279,6 +306,4 @@ data: {"error":"Pesan error"}
 
 ---
 
-<p align="center">
-  SolanaDash — chat AI murah dan cepat, dibangun dengan React, Express, dan CSS murni.
-</p>
+**SolanaDash** · AI Chat Console berbasis React dan Express.

@@ -10,7 +10,12 @@ import SettingsModal from "./components/SettingsModal.jsx";
 import { useChatStore } from "./hooks/useChatStore.js";
 import { fetchConfig, fetchModels, fetchWorkspace, streamChat, updateConfig } from "./lib/api.js";
 import { uid } from "./lib/format.js";
-import { buildApiContent, MAX_ATTACHMENTS, readFileAttachment } from "./lib/files.js";
+import {
+  buildApiContent,
+  MAX_ATTACHMENTS,
+  MAX_PERSISTED_IMAGE_DATA_URL,
+  readFileAttachment,
+} from "./lib/files.js";
 import { KEYS, readJSON, writeJSON } from "./lib/storage.js";
 
 function normalizeBaseURLValue(value) {
@@ -214,7 +219,11 @@ export default function App() {
         setSettings((prev) => ({
           ...prev,
           model: (providerChanged ? "" : prev.model) || data.defaultModel || "",
-          workspace: prev.workspace || data.defaultWorkspace || "",
+          // Hormati workspace yang sudah disimpan user, termasuk saat dikosongkan.
+          // Default server hanya dipakai sebelum user pernah menyimpan pengaturan.
+          workspace: prev.workspaceConfigured
+            ? prev.workspace || ""
+            : prev.workspace || data.defaultWorkspace || "",
         }));
         loadModels(false, { resetModel: providerChanged });
       })
@@ -429,11 +438,22 @@ export default function App() {
       const attachments = Array.isArray(pendingAttachments) ? pendingAttachments : [];
       if ((!content && attachments.length === 0) || streaming) return;
 
-      // Simpan metadata lampiran ke riwayat. Data URL gambar TIDAK disimpan
-      // ke localStorage agar tidak membengkak; gambar tetap dikirim ke API.
+      // Simpan lampiran ke riwayat. Pratinjau gambar kecil (data URL) ikut
+      // disimpan supaya tetap muncul setelah reload; gambar besar hanya
+      // disimpan metadatanya agar kuota localStorage tidak jebol.
       const storedAttachments = attachments.map((file) => {
         if (file.kind === "image") {
-          return { id: file.id, kind: "image", name: file.name, size: file.size, type: file.type };
+          const meta = {
+            id: file.id,
+            kind: "image",
+            name: file.name,
+            size: file.size,
+            type: file.type,
+          };
+          if (file.dataUrl && file.dataUrl.length <= MAX_PERSISTED_IMAGE_DATA_URL) {
+            return { ...meta, dataUrl: file.dataUrl };
+          }
+          return meta;
         }
         return { ...file };
       });
@@ -525,12 +545,10 @@ export default function App() {
 
   const handleDeleteConversation = useCallback(
     (id) => {
-      const target = conversations.find((conversation) => conversation.id === id);
-      if (!window.confirm(`Hapus percakapan "${target?.title || "ini"}"?`)) return;
       if (id === activeId) stop();
       deleteConversation(id);
     },
-    [activeId, conversations, deleteConversation, stop]
+    [activeId, deleteConversation, stop]
   );
 
   const handleClearAll = useCallback(() => {
@@ -545,6 +563,7 @@ export default function App() {
       const normalized = {
         ...restSettings,
         workspace: String(restSettings.workspace || "").trim(),
+        workspaceConfigured: true,
       };
 
       if (normalized.agentMode && !normalized.workspace) {

@@ -9,6 +9,9 @@ export const DEFAULT_SETTINGS = {
   systemPrompt:
     "Kamu adalah asisten AI yang membantu, jelas, dan ringkas. Jawab dengan bahasa yang digunakan pengguna. Gunakan markdown bila membantu.",
   workspace: "",
+  // true setelah user menyimpan pengaturan: workspace kosong harus dipertahankan
+  // (tidak diisi ulang dengan default server saat restart/reload).
+  workspaceConfigured: false,
   agentMode: true,
   allowWrite: false,
   allowCommand: false,
@@ -25,6 +28,27 @@ function createConversation() {
   };
 }
 
+// Cadangan saat kuota localStorage penuh: buang data URL gambar (pratinjau)
+// tetapi pertahankan metadata lampiran agar riwayat tetap bisa dimuat.
+function stripImagePreviews(conversations) {
+  return conversations.map((conversation) => ({
+    ...conversation,
+    messages: (conversation.messages || []).map((message) => {
+      if (!message.attachments?.length) return message;
+      return {
+        ...message,
+        attachments: message.attachments.map((file) => {
+          if (file?.kind === "image" && file.dataUrl) {
+            const { dataUrl, ...rest } = file;
+            return rest;
+          }
+          return file;
+        }),
+      };
+    }),
+  }));
+}
+
 export function useChatStore() {
   const [conversations, setConversations] = useState(() => {
     const saved = readJSON(KEYS.conversations, []);
@@ -39,7 +63,9 @@ export function useChatStore() {
   }));
 
   useEffect(() => {
-    writeJSON(KEYS.conversations, conversations);
+    if (writeJSON(KEYS.conversations, conversations)) return;
+    // Kuota penuh karena pratinjau gambar: simpan ulang tanpa data gambar.
+    writeJSON(KEYS.conversations, stripImagePreviews(conversations));
   }, [conversations]);
 
   useEffect(() => {

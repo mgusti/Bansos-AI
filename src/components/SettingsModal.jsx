@@ -313,10 +313,6 @@ export default function SettingsModal({
 
   const handleRestartServer = async () => {
     if (serverBusy) return;
-    const confirmed = window.confirm(
-      "Restart paksa server localhost:3001?\n\nPermintaan yang sedang berjalan akan terputus. Halaman dimuat ulang otomatis setelah server siap."
-    );
-    if (!confirmed) return;
 
     setServerBusy("restart");
     setServerError("");
@@ -339,10 +335,6 @@ export default function SettingsModal({
 
   const handleShutdownServer = async () => {
     if (serverBusy) return;
-    const confirmed = window.confirm(
-      "Matikan paksa server localhost:3001?\n\nPort 3001 akan dibebaskan. Jalankan npm start (atau npm run dev) untuk menyalakannya lagi."
-    );
-    if (!confirmed) return;
 
     setServerBusy("shutdown");
     setServerError("");
@@ -407,6 +399,25 @@ export default function SettingsModal({
                 >
                   {checking ? <Loader2 size={14} className="spin" /> : "Cek"}
                 </button>
+                <button
+                  type="button"
+                  className="btn btn--ghost workspace-check"
+                  onClick={() => {
+                    setCheckResult(null);
+                    setDraft((current) => ({
+                      ...current,
+                      workspace: "",
+                      agentMode: false,
+                      allowWrite: false,
+                      allowCommand: false,
+                      fullAccess: false,
+                    }));
+                  }}
+                  disabled={!draft.workspace && !draft.agentMode}
+                  title="Kosongkan workspace dan matikan agent"
+                >
+                  Hapus
+                </button>
               </div>
 
               {activeInfo?.error ? (
@@ -419,7 +430,8 @@ export default function SettingsModal({
                 </span>
               ) : (
                 <span className="field__hint">
-                  Path absolut ke folder project. Agent hanya bisa mengakses folder ini.
+                  Path absolut ke folder project. Agent hanya bisa mengakses folder ini. Tekan
+                  "Hapus" untuk kembali ke mode chat biasa.
                 </span>
               )}
             </label>
@@ -914,14 +926,8 @@ export default function SettingsModal({
               type="button"
               className="btn btn--danger-ghost"
               onClick={() => {
-                if (
-                  window.confirm(
-                    "Hapus semua riwayat percakapan dari browser ini? Tindakan ini tidak bisa dibatalkan."
-                  )
-                ) {
-                  onClearAll();
-                  onClose();
-                }
+                onClearAll();
+                onClose();
               }}
             >
               <Trash2 size={14} /> Hapus semua riwayat
