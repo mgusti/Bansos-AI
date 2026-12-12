@@ -317,7 +317,7 @@ app.use((error, req, res, next) => {
 
 app.listen(config.port, config.host, () => {
   console.log("");
-  console.log("  AI Console server siap");
+  console.log("  SolanaDash server siap");
   console.log(`  Local     : http://localhost:${config.port}`);
   console.log(`  Provider  : ${config.providerLabel} (${config.baseURL})`);
   console.log(`  Model     : ${config.defaultModel || "(otomatis dari /models)"}`);

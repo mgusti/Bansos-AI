@@ -1,18 +1,10 @@
 ﻿import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import {
-  Check,
-  Copy,
-  FileText,
-  Info,
-  RefreshCw,
-  Sparkles,
-  Square,
-  UserRound,
-} from "lucide-react";
+import { Check, Copy, FileText, Info, RefreshCw, Square, UserRound } from "lucide-react";
 import { formatTime } from "../lib/format";
 import { formatFileSize } from "../lib/files.js";
+import SolanaLogo from "./SolanaLogo.jsx";
 import ToolActivity from "./ToolActivity.jsx";
 
 function CodeBlock({ children }) {
@@ -122,12 +114,12 @@ export default function ChatMessage({ message, isLast, onRegenerate, onStop }) {
   return (
     <article className={`message message--${message.role}`}>
       <div className={`avatar avatar--${message.role}`}>
-        {isAssistant ? <Sparkles size={16} /> : <UserRound size={16} />}
+        {isAssistant ? <SolanaLogo size={16} /> : <UserRound size={16} />}
       </div>
 
       <div className="message__body">
         <div className="message__meta">
-          <span className="message__author">{isAssistant ? "AI Console" : "Kamu"}</span>
+          <span className="message__author">{isAssistant ? "SolanaDash" : "Kamu"}</span>
           {message.model && <span className="message__model">{message.model}</span>}
           <span className="message__time">{formatTime(message.createdAt)}</span>
         </div>

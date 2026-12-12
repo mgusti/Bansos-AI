@@ -1,15 +1,7 @@
 import { useMemo, useState } from "react";
-import {
-  FolderOpen,
-  MessageSquare,
-  Plus,
-  Search,
-  Settings,
-  Sparkles,
-  Trash2,
-  X,
-} from "lucide-react";
+import { FolderOpen, MessageSquare, Plus, Search, Settings, Trash2, X } from "lucide-react";
 import { formatRelative } from "../lib/format";
+import SolanaLogo from "./SolanaLogo.jsx";
 import ProviderSwitcher from "./ProviderSwitcher.jsx";
 
 export default function Sidebar({
@@ -48,11 +40,11 @@ export default function Sidebar({
       <aside className="sidebar">
         <div className="sidebar__brand">
           <div className="brand-mark">
-            <Sparkles size={18} />
+            <SolanaLogo size={20} />
           </div>
           <div className="brand-copy">
-            <strong>AI Console</strong>
-            <span>OpenAI-compatible</span>
+            <strong>SolanaDash</strong>
+            <span>OpenAI-Compatible</span>
           </div>
           <button
             type="button"

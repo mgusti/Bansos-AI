@@ -1,6 +1,11 @@
-# AI Console
+# SolanaDash
 
-Antarmuka chat AI berbasis **React + Express** untuk provider yang mendukung API kompatibel dengan OpenAI. Aplikasi ini menyediakan streaming respons, riwayat percakapan, pemilihan model, dan coding agent dengan akses terbatas ke folder project.
+Antarmuka chat AI berbasis **React + Express** yang cepat dan ringan, terinspirasi jaringan **Solana**. SolanaDash menyediakan streaming respons, riwayat percakapan, pemilihan model, lampiran file, dan coding agent dengan akses terbatas ke folder project.
+
+> [!IMPORTANT]
+> **Aplikasi saat ini hanya mendukung format API OpenAI-compatible** — yaitu endpoint `/v1/chat/completions` dengan streaming SSE dan function calling. Format native provider lain (misalnya Anthropic Messages API, Gemini native, atau AWS Bedrock) belum didukung.
+
+Semangat **cepat dan murah** ala jaringan Solana menjadi arah pengembangan aplikasi ini: antarmuka ringan, respons streaming, dan biaya provider yang bisa ditekan dengan memilih model atau penyedia yang sesuai.
 
 <p>
   <a href="#fitur">Fitur</a> ·
@@ -14,7 +19,7 @@ Antarmuka chat AI berbasis **React + Express** untuk provider yang mendukung API
 
 - Streaming respons secara real-time dengan kontrol **Stop**
 - Riwayat percakapan multi-chat yang tersimpan di `localStorage`
-- Dukungan provider OpenAI-compatible seperti OpenAI, Ngebug, Artbloom, OpenRouter, DeepSeek, Groq, Gemini, Ollama, dan lainnya
+- Dukungan provider berformat OpenAI-compatible seperti OpenAI, Ngebug, Artbloom, OpenRouter, DeepSeek, Groq, Gemini (endpoint OpenAI), Ollama, dan lainnya
 - Shortcut ganti provider cepat di sidebar berdasarkan `AI_BASE_URL` dan API key yang tersimpan
 - Pemilihan model dari provider atau input model kustom
 - Render Markdown, tabel, dan blok kode dengan tombol salin
@@ -275,5 +280,5 @@ data: {"error":"Pesan error"}
 ---
 
 <p align="center">
-  Dibuat sebagai fondasi ringan untuk aplikasi chat AI dengan React, Express, dan CSS murni.
+  SolanaDash — chat AI cepat dan murah, dibangun dengan React, Express, dan CSS murni.
 </p>

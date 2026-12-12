@@ -528,7 +528,7 @@ export default function SettingsModal({
 
             <p className="field__hint">
               Coding agent membutuhkan model yang mendukung function calling. Jika tidak didukung,
-              AI Console otomatis kembali ke mode chat biasa.
+              SolanaDash otomatis kembali ke mode chat biasa.
             </p>
           </section>
 

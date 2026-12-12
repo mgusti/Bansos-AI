@@ -1,4 +1,5 @@
-import { Brain, Code2, PenLine, Sparkles, Terminal } from "lucide-react";
+import { Brain, Code2, PenLine, Terminal } from "lucide-react";
+import SolanaLogo from "./SolanaLogo.jsx";
 
 const suggestions = [
   {
@@ -28,11 +29,13 @@ export default function EmptyState({ onPick, disabled, config }) {
   return (
     <div className="empty">
       <div className="empty__orb">
-        <Sparkles size={26} />
+        <SolanaLogo size={34} />
       </div>
-      <h2>
-        Ada yang bisa <span className="gradient-text">saya bantu?</span>
-      </h2>
+      <span className="empty__tagline">
+        SolanaDash - Aplikasi yang menerima request berformat OpenAI dengan banyak API key dan base
+        URL dalam satu Console
+      </span>
+      <h2>Ada yang bisa saya bantu?</h2>
       <p className="empty__lead">
         Tanyakan apa saja, minta bantuan menulis kode, atau mulai dari ide di bawah ini.
       </p>

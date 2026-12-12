@@ -1,10 +1,11 @@
 ﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Menu, Sparkles, X } from "lucide-react";
+import { AlertTriangle, Menu, X } from "lucide-react";
 
 import Sidebar from "./components/Sidebar.jsx";
 import ChatMessage from "./components/ChatMessage.jsx";
 import Composer from "./components/Composer.jsx";
 import EmptyState from "./components/EmptyState.jsx";
+import SolanaLogo from "./components/SolanaLogo.jsx";
 import SettingsModal from "./components/SettingsModal.jsx";
 import { useChatStore } from "./hooks/useChatStore.js";
 import { fetchConfig, fetchModels, fetchWorkspace, streamChat, updateConfig } from "./lib/api.js";
@@ -280,8 +281,8 @@ export default function App() {
 
   useEffect(() => {
     document.title = activeConversation?.title
-      ? `${activeConversation.title} · AI Console`
-      : "AI Console";
+      ? `${activeConversation.title} · SolanaDash`
+      : "SolanaDash";
   }, [activeConversation?.title]);
 
   const stop = useCallback(() => {
@@ -712,7 +713,7 @@ export default function App() {
           </button>
 
           <div className="topbar__title">
-            <h1>{activeConversation?.title || "AI Console"}</h1>
+            <h1>{activeConversation?.title || "SolanaDash"}</h1>
             <span>
               {streaming ? (
                 <>
@@ -720,7 +721,7 @@ export default function App() {
                 </>
               ) : (
                 <>
-                  <Sparkles size={11} /> {activeModel || "model default"}
+                  <SolanaLogo size={11} /> {activeModel || "model default"}
                 </>
               )}
             </span>
