@@ -2,6 +2,8 @@
 
 **SolanaDash — tapi aplikasinya bukan tentang blockchain apalagi crypto** Inspirasi ini sebatas semangat efisiensi dan kesederhanaan.
 
+=======
+
 SolanaDash adalah **AI Chat Console** berbasis **React + Express** yang memudahkan kamu menggunakan dan mengelola berbagai layanan AI dari satu tempat.
 
 Kelola API key dan Base URL dari berbagai provider yang kompatibel dengan OpenAI dalam satu console. Pilih model sesuai kebutuhan, nikmati respons streaming, dan beralih antar-provider tanpa perlu mengatur semuanya dari awal.
