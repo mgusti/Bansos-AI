@@ -307,4 +307,4 @@ Sebelum menjalankan Bansos AI di server atau jaringan publik, perhatikan hal-hal
 
 ---
 
-**SolanaDash** · AI Chat Console berbasis React dan Express.
+**Bansos Ai** · AI Chat Console berbasis React dan Express.
