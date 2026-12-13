@@ -1,6 +1,6 @@
 # SolanaDash
 
-**SolanaDash — namanya terinspirasi dari Solana, tapi aplikasinya bukan tentang blockchain apalagi crypto.** Inspirasi ini sebatas semangat efisiensi dan kesederhanaan.
+**SolanaDash — tapi aplikasinya bukan tentang blockchain apalagi crypto.** Inspirasi ini sebatas semangat efisiensi dan kesederhanaan.
 
 SolanaDash adalah **AI Chat Console** berbasis **React + Express** yang memudahkan kamu menggunakan dan mengelola berbagai layanan AI dari satu tempat.
 
