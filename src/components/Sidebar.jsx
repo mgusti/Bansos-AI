@@ -43,7 +43,7 @@ export default function Sidebar({
             <SolanaLogo size={20} />
           </div>
           <div className="brand-copy">
-            <strong>SolanaDash</strong>
+            <strong>Bansos AI</strong>
             <span>OpenAI-Compatible</span>
           </div>
           <button

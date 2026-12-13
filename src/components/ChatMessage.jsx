@@ -1,7 +1,17 @@
-﻿import { useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Check, Copy, FileText, Info, RefreshCw, Square, UserRound } from "lucide-react";
+import {
+  Check,
+  Copy,
+  Download,
+  FileText,
+  Info,
+  RefreshCw,
+  Square,
+  UserRound,
+  X,
+} from "lucide-react";
 import { formatTime } from "../lib/format";
 import { formatFileSize } from "../lib/files.js";
 import SolanaLogo from "./SolanaLogo.jsx";
@@ -50,7 +60,7 @@ function TypingDots() {
   );
 }
 
-function AttachmentList({ attachments }) {
+function AttachmentList({ attachments, onPreview }) {
   if (!attachments || attachments.length === 0) return null;
 
   return (
@@ -58,17 +68,16 @@ function AttachmentList({ attachments }) {
       {attachments.map((file) => {
         if (file.kind === "image" && file.dataUrl) {
           return (
-            <a
+            <button
               key={file.id}
+              type="button"
               className="message-attachment message-attachment--image"
-              href={file.dataUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              title={`${file.name} (${formatFileSize(file.size)})`}
+              onClick={() => onPreview?.(file)}
+              title={`${file.name} (${formatFileSize(file.size)}) — klik untuk memperbesar`}
             >
-              <img src={file.dataUrl} alt={file.name} loading="lazy" />
+              <img src={file.dataUrl} alt={file.name} />
               <span className="message-attachment__caption">{file.name}</span>
-            </a>
+            </button>
           );
         }
 
@@ -98,8 +107,18 @@ function AttachmentList({ attachments }) {
 
 export default function ChatMessage({ message, isLast, onRegenerate, onStop }) {
   const [copied, setCopied] = useState(false);
+  const [preview, setPreview] = useState(null);
   const isAssistant = message.role === "assistant";
   const pending = Boolean(message.pending);
+
+  useEffect(() => {
+    if (!preview) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setPreview(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [preview]);
 
   const copyMessage = async () => {
     try {
@@ -119,14 +138,16 @@ export default function ChatMessage({ message, isLast, onRegenerate, onStop }) {
 
       <div className="message__body">
         <div className="message__meta">
-          <span className="message__author">{isAssistant ? "SolanaDash" : "Kamu"}</span>
+          <span className="message__author">{isAssistant ? "Bansos AI" : "Kamu"}</span>
           {message.model && <span className="message__model">{message.model}</span>}
           <span className="message__time">{formatTime(message.createdAt)}</span>
         </div>
 
         {isAssistant && message.tools?.length > 0 && <ToolActivity tools={message.tools} />}
 
-        {message.attachments?.length > 0 && <AttachmentList attachments={message.attachments} />}
+        {message.attachments?.length > 0 && (
+          <AttachmentList attachments={message.attachments} onPreview={setPreview} />
+        )}
 
         <div className="message__content">
           {isAssistant ? (
@@ -198,6 +219,38 @@ export default function ChatMessage({ message, isLast, onRegenerate, onStop }) {
           </div>
         )}
       </div>
+
+      {preview && (
+        <div
+          className="image-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Pratinjau ${preview.name}`}
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setPreview(null);
+          }}
+        >
+          <div className="image-lightbox__panel">
+            <div className="image-lightbox__bar">
+              <span className="image-lightbox__name">{preview.name}</span>
+              <span className="image-lightbox__size">{formatFileSize(preview.size)}</span>
+              <span className="image-lightbox__spacer" />
+              <a className="ghost-btn" href={preview.dataUrl} download={preview.name}>
+                <Download size={13} /> Unduh
+              </a>
+              <button
+                type="button"
+                className="ghost-btn"
+                onClick={() => setPreview(null)}
+                aria-label="Tutup pratinjau"
+              >
+                <X size={13} /> Tutup
+              </button>
+            </div>
+            <img src={preview.dataUrl} alt={preview.name} />
+          </div>
+        </div>
+      )}
     </article>
   );
 }

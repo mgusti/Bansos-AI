@@ -9,6 +9,13 @@ const { listModels, resetClient, sanitizeMessages, streamChat } = require("./ai"
 const { getWorkspaceInfo } = require("./tools");
 const { runAgentStream, isToolUnsupportedError } = require("./agent");
 
+// Error async dari provider (mis. saat stream dibatalkan) tidak boleh mematikan
+// proses server. Cukup dicatat, request lain tetap berjalan.
+process.on("unhandledRejection", (reason) => {
+  const message = reason?.message || String(reason);
+  console.error("[solana] unhandled rejection:", message);
+});
+
 function getPublicConfig() {
   return {
     provider: config.provider,
@@ -198,8 +205,11 @@ app.post("/api/chat", async (req, res) => {
     if (!res.writableEnded) controller.abort();
   };
   res.on("close", handleClose);
+  // Cegah error tulis SSE setelah klien memutus koneksi menjadi uncaught error.
+  res.on("error", () => {});
 
   const send = (payload) => {
+    if (res.writableEnded) return;
     res.write(`data: ${JSON.stringify(payload)}\n\n`);
   };
 
@@ -317,7 +327,7 @@ app.use((error, req, res, next) => {
 
 app.listen(config.port, config.host, () => {
   console.log("");
-  console.log("  SolanaDash server siap");
+  console.log("  Bansos AI server siap");
   console.log(`  Local     : http://localhost:${config.port}`);
   console.log(`  Provider  : ${config.providerLabel} (${config.baseURL})`);
   console.log(`  Model     : ${config.defaultModel || "(otomatis dari /models)"}`);

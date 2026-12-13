@@ -1,7 +1,7 @@
 {
   "name": "artbloom-test",
   "version": "1.0.0",
-  "description": "SolanaDash - antarmuka chat AI cepat dan murah untuk provider OpenAI-compatible",
+  "description": "Bansos AI - antarmuka chat AI cepat dan murah untuk provider OpenAI-compatible",
   "main": "server/index.js",
   "scripts": {
     "dev": "concurrently -n server,web -c magenta,cyan \"npm:dev:server\" \"npm:dev:web\"",

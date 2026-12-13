@@ -32,7 +32,7 @@ export default function EmptyState({ onPick, disabled, config }) {
         <SolanaLogo size={34} />
       </div>
       <span className="empty__tagline">
-        SolanaDash - Aplikasi yang menerima request berformat OpenAI dengan banyak API key dan base
+        Bansos AI - Aplikasi yang menerima request berformat OpenAI dengan banyak API key dan base
         URL dalam satu Console
       </span>
       <h2>Ada yang bisa saya bantu?</h2>

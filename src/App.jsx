@@ -290,8 +290,8 @@ export default function App() {
 
   useEffect(() => {
     document.title = activeConversation?.title
-      ? `${activeConversation.title} · SolanaDash`
-      : "SolanaDash";
+      ? `${activeConversation.title} · Bansos AI`
+      : "Bansos AI";
   }, [activeConversation?.title]);
 
   const stop = useCallback(() => {
@@ -732,7 +732,7 @@ export default function App() {
           </button>
 
           <div className="topbar__title">
-            <h1>{activeConversation?.title || "SolanaDash"}</h1>
+            <h1>{activeConversation?.title || "Bansos AI"}</h1>
             <span>
               {streaming ? (
                 <>

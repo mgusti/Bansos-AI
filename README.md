@@ -1,20 +1,20 @@
-# SolanaDash
+# Bansos AI
 
-**SolanaDash — namanya terinspirasi dari Solana, tapi aplikasinya bukan tentang blockchain apalagi crypto.** Inspirasi ini sebatas semangat efisiensi dan kesederhanaan.
+**Bansos AI — fokus pada efisiensi dan kesederhanaan.**
 
-SolanaDash adalah **AI Chat Console** berbasis **React + Express** yang memudahkan kamu menggunakan dan mengelola berbagai layanan AI dari satu tempat.
+Bansos AI adalah **AI Chat Console** berbasis **React + Express** yang memudahkan kamu menggunakan dan mengelola berbagai layanan AI dari satu tempat.
 
 Kelola API key dan Base URL dari berbagai provider yang kompatibel dengan OpenAI dalam satu console. Pilih model sesuai kebutuhan, nikmati respons streaming, dan beralih antar-provider tanpa perlu mengatur semuanya dari awal.
 
-Mau menggunakan model gratis atau berbayar? Kamu bebas memilih provider dan model yang paling sesuai. SolanaDash memberi kamu kendali atas konfigurasi dan penggunaan API, dengan pembatasan **1 provider untuk 1 API key yang valid** agar penggunaan tetap terkontrol.
+Mau menggunakan model gratis atau berbayar? Kamu bebas memilih provider dan model yang paling sesuai. Bansos AI memberi kamu kendali atas konfigurasi dan penggunaan API, dengan pembatasan **1 provider untuk 1 API key yang valid** agar penggunaan tetap terkontrol.
 
 **One Console. Multiple AI Providers. Your Choice.**
 
 > [!IMPORTANT]
 > **Batas kompatibilitas API**  
-> Saat ini, SolanaDash mendukung API berformat OpenAI-compatible melalui endpoint `/v1/chat/completions`, termasuk streaming SSE dan function calling. API native dari provider lain seperti Anthropic Messages API, Gemini native, dan AWS Bedrock belum didukung.
+> Saat ini, Bansos AI mendukung API berformat OpenAI-compatible melalui endpoint `/v1/chat/completions`, termasuk streaming SSE dan function calling. API native dari provider lain seperti Anthropic Messages API, Gemini native, dan AWS Bedrock belum didukung.
 
-Selain fitur chat, SolanaDash juga menyediakan riwayat percakapan, pemilihan model, lampiran file, dan coding agent yang bekerja dengan batas akses ke folder project.
+Selain fitur chat, Bansos AI juga menyediakan riwayat percakapan, pemilihan model, lampiran file, dan coding agent yang bekerja dengan batas akses ke folder project.
 
 ## Daftar Isi
 
@@ -32,7 +32,7 @@ Selain fitur chat, SolanaDash juga menyediakan riwayat percakapan, pemilihan mod
 
 ## Fitur
 
-Berikut fitur utama yang tersedia di SolanaDash:
+Berikut fitur utama yang tersedia di Bansos AI:
 
 - Streaming respons secara real-time dengan kontrol **Stop**
 - Riwayat percakapan multi-chat yang tersimpan di `localStorage`
@@ -90,7 +90,7 @@ Buka [http://localhost:3001](http://localhost:3001). Express akan menyajikan fro
 
 ## Konfigurasi
 
-SolanaDash membaca konfigurasi provider dan API key dari file `.env`.
+Bansos AI membaca konfigurasi provider dan API key dari file `.env`.
 
 Contoh konfigurasi minimal:
 
@@ -150,7 +150,7 @@ Pilih provider untuk memperbarui `AI_BASE_URL`. Jika API key dipilih secara eksp
 
 ## Lampiran File
 
-SolanaDash mendukung lampiran gambar dan file teks/kode pada pesan chat.
+Bansos AI mendukung lampiran gambar dan file teks/kode pada pesan chat.
 
 Klik tombol **File** (ikon paperclip) pada toolbar kolom chat untuk memilih lampiran. File akan dikirim bersama pesan yang sedang dibuat:
 
@@ -295,7 +295,7 @@ data: {"error":"Pesan error"}
 
 ## Keamanan Deployment
 
-Sebelum menjalankan SolanaDash di server atau jaringan publik, perhatikan hal-hal berikut:
+Sebelum menjalankan Bansos AI di server atau jaringan publik, perhatikan hal-hal berikut:
 
 - Jangan commit `.env` atau API key.
 - Semua request provider dijalankan dari server, bukan browser.
@@ -307,4 +307,4 @@ Sebelum menjalankan SolanaDash di server atau jaringan publik, perhatikan hal-ha
 
 ---
 
-**SolanaDash** · AI Chat Console berbasis React dan Express.
+**Bansos AI** · AI Chat Console berbasis React dan Express.

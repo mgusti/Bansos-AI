@@ -2,7 +2,7 @@
  * Solana-inspired mark: tiga bar miring yang membentuk logo Solana.
  * Memakai `currentColor` agar otomatis mengikuti tema hitam-putih.
  */
-export default function SolanaLogo({ size = 24, className = "", title = "SolanaDash" }) {
+export default function SolanaLogo({ size = 24, className = "", title = "Bansos AI" }) {
   return (
     <svg
       className={className}
